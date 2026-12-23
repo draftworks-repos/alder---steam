@@ -1,0 +1,165 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: #ffffff;
+  --color-teal-deep: #1f4e4a;
+  --color-teal-hover: #173d3a;
+  --color-coffee: #4a2c1d;
+  --color-coffee-deep: #382014;
+  --color-caramel: #d98e32;
+  --color-caramel-soft: #f7ead7;
+  --color-mint-pale: #eef5f2;
+  --color-ink: #1b2826;
+  --color-ink-muted: #526360;
+  --color-hairline: #dde8e4;
+
+  --font-serif: var(--font-young-serif), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: #ffffff;
+  color: #1b2826;
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Slim teal custom scrollbar on desktop only; native scrolling on mobile */
+@media (min-width: 768px) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: #1f4e4a #eef5f2;
+  }
+  html::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  html::-webkit-scrollbar-track {
+    background: #eef5f2;
+  }
+  html::-webkit-scrollbar-thumb {
+    background-color: #1f4e4a;
+    border-radius: 9999px;
+    border: 1px solid #eef5f2;
+  }
+  html::-webkit-scrollbar-thumb:hover {
+    background-color: #173d3a;
+  }
+}
+
+/* Soft organic blob radii — reusable without transparent cutouts */
+.blob-hero {
+  border-radius: 56% 44% 52% 48% / 44% 54% 46% 56%;
+}
+
+.blob-about {
+  border-radius: 48% 52% 62% 38% / 56% 44% 56% 44%;
+}
+
+.blob-pillar {
+  border-radius: 54% 46% 52% 48% / 46% 52% 48% 54%;
+}
+
+.blob-product-a {
+  border-radius: 58% 42% 48% 52% / 46% 56% 44% 54%;
+}
+
+.blob-product-b {
+  border-radius: 44% 56% 50% 50% / 54% 42% 58% 46%;
+}
+
+.blob-product-c {
+  border-radius: 52% 48% 42% 58% / 48% 46% 54% 52%;
+}
+
+.blob-chip {
+  border-radius: 54% 46% 46% 54% / 48% 52% 48% 52%;
+}
+
+/* Slim cafe marquee */
+@keyframes cafe-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: cafe-marquee 30s linear infinite;
+  will-change: transform;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+}
+
+/* Delicate steam rising from floating coffee button */
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 4px, 0) scaleY(0.7);
+  }
+  35% {
+    opacity: 0.78;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-3px, -18px, 0) scaleY(1.25);
+  }
+}
+
+.steam-wisp {
+  animation: steam-rise 1.6s ease-out infinite;
+}
+
+.steam-wisp-delay-1 {
+  animation-delay: 0.35s;
+}
+
+.steam-wisp-delay-2 {
+  animation-delay: 0.7s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam-wisp {
+    animation: none;
+    opacity: 0.55;
+  }
+}
+
+/* Accessible crisp focus rings */
+:focus-visible {
+  outline: 2px solid #d98e32;
+  outline-offset: 2px;
+}
+
+/* Ensure display headlines balance cleanly */
+.font-display {
+  font-family: var(--font-young-serif), Georgia, serif;
+  text-wrap: balance;
+}

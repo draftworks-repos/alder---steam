@@ -1,0 +1,6 @@
+{
+  "name": "Alder & Steam",
+  "description": "Specialty coffee, small-batch bakery, and seasonal cafe fare in Portland. Browse our menu, daily favorites, hours, and directions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
